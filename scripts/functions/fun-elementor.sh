@@ -122,7 +122,8 @@ YAMLEOF
 
 # Set a fresh page builder up as a site owner does once, in the project folder: its free companion theme
 # (Hello Elementor, GPL, from the theme directory), the first-run screens and notices put away, usage
-# tracking off, and the role manager keeping contributors out of the builder.
+# tracking off, the promotion of its AI assistant marked as seen, and the role manager keeping contributors
+# out of the builder.
 function elementor_set_up_site() {
   if [ "${THEME:-hello-elementor}" != 'none' ] ; then
     ddev wp theme install "${THEME:-hello-elementor}" --activate > /dev/null || return 1 ;
@@ -132,6 +133,8 @@ function elementor_set_up_site() {
   ddev wp option update elementor_tracker_notice 1 > /dev/null ;
   ddev wp option update elementor_allow_tracking no > /dev/null ;
   ddev wp option delete elementor_onboarding_pending > /dev/null 2>&1 ;
+  # Its AI assistant's promotion, which it shows once per site on a later visit of the builder, marked as seen.
+  ddev wp option update elementor_angie_guide_auto_shown yes > /dev/null ;
   ddev wp option update elementor_exclude_user_roles '["contributor"]' --format=json > /dev/null ;
 }
 

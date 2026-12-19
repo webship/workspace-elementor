@@ -1,0 +1,117 @@
+{
+  "name": "@webship.co/workspace-elementor",
+  "version": "1.0.0",
+  "description": "Elementor for Webship Workspace, on top of its WordPress plugin: the builder (`cmd-elementor-project.sh`) in every sites folder, a WordPress site with the free Elementor page builder and its companion theme, the role manager keeping contributors out, the default accounts and the test content, the Elementor step pack wired into the testing setup next to the WordPress one, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-elementor.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "site",
+    "testing",
+    "README.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "elementor",
+    "label": "Elementor",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "wordpress",
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-elementor-project.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-elementor.sh"
+      ],
+      "args": [
+        "scripts/args/arg-elementor.sh"
+      ],
+      "machine": [
+        "testing/site.feature",
+        "site/elementor-import.php",
+        "site/elementor-content-widgets.json",
+        "site/elementor-content-builder-playground.json",
+        "site/elementor-content-call-to-action-template.json",
+        "site/elementor-content-author-notes.json",
+        "site/elementor-content-contributor-draft.json"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/elementor-site-builder.md",
+        "ai/agents/elementor-tester.md"
+      ],
+      "skills": [
+        "ai/skills/elementor-scenarios"
+      ],
+      "commands": [
+        "ai/commands/elementor-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/elementor-build-and-test.md",
+        "ai/prompts/elementor-page-from-widgets.md"
+      ]
+    },
+    "features": [
+      "features/elementor.feature",
+      "features/elementor-runtimes.feature"
+    ],
+    "featuresSite": "cmd-elementor-project.sh ci-elementor --install --add-users --sample-content --runtime docker",
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

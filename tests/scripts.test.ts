@@ -100,6 +100,9 @@ test('the accounts are created with their roles, and deleted again with their co
   const written = fs.readFileSync(log, 'utf8');
   // The recorder answers "wp user get" with success: each account is there already and gets its role.
   for (const role of ['administrator', 'editor', 'author', 'contributor']) assert.match(written, new RegExp(`^ddev wp user set-role ${role} ${role}$`, 'm'));
+  // The test content goes back to the accounts it belongs to, in one wp eval.
+  assert.match(written, /^ddev wp eval .*"Author notes" => "author", "Contributor draft" => "contributor"/m);
+  for (const line of written.match(/^wp eval got \d+ argument\(s\)$/gm) || []) assert.strictEqual(line, 'wp eval got 1 argument(s)');
   fs.writeFileSync(log, '');
   r = bash('set_elementor_users ; cancel_elementor_users', env);
   assert.strictEqual(r.status, 0, r.stderr + r.stdout);

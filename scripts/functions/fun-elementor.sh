@@ -270,6 +270,12 @@ function add_elementor_users() {
       ddev wp user create "${!user_name}" "${!user_mail}" --role="${!user_role}" --user_pass="${!user_password}" ;
     fi
   done
+  # The test content of --sample-content belongs to two of the accounts: "Author notes" to the author (who edits
+  # their own posts with the builder) and "Contributor draft" to the contributor. An account that was deleted and
+  # made again (Cancel, then Add the test users) gets its post back.
+  if [[ " ${users[*]} " == *" author "* ]] && [[ " ${users[*]} " == *" contributor "* ]] ; then
+    ddev wp eval 'foreach ( array( "Author notes" => "'"${user_author_name:-author}"'", "Contributor draft" => "'"${user_contributor_name:-contributor}"'" ) as $t => $l ) { $u = get_user_by( "login", $l ); if ( ! $u ) { continue; } foreach ( get_posts( array( "post_type" => "post", "title" => $t, "post_status" => "any", "fields" => "ids", "posts_per_page" => -1 ) ) as $id ) { wp_update_post( array( "ID" => $id, "post_author" => $u->ID ) ); } }' > /dev/null ;
+  fi
   cd ${WORKSPACE_ROOT}/${doc_name};
 }
 

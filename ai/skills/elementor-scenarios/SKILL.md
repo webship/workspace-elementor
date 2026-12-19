@@ -48,7 +48,7 @@ container by the workspace's own command. It comes with the Elementor plugin
 | Save | `When I publish the page in the builder`, `When I save the changes in the builder`, `When I save the page as a draft in the builder`, `Then the builder should not have unsaved changes`, `Then the page should be "Published" in the builder`, `Then I should see the builder message "Your Page is live"`, `Then the preview of the changes should show "Hello"`, `When I view the page from the builder` |
 | Templates | `When I save the page as a template named "Suite saved page"`, `When I open the template library in the builder`, `When I open the "Templates" tab of the template library`, `Then the template library should list "Call to action"`, `When I insert the template "Call to action"`, `Then the saved templates should list "Call to action" as a "Section"` |
 | Access | `Then the pages list should offer the builder for "Widgets"`, `Then the builder should be refused for the post "Contributor draft"`, `Then the role manager should keep "Contributor" out of the builder` |
-| Visitors | `Then the page should be made with the page builder`, `When I open the "Features" tab`, `Then the open tab should show "..."`, `When I open the "Returns" accordion item`, `Then the counter "Projects finished" should reach "250+"`, `Then the progress bar "Design" should be at 75%`, `When I dismiss the alert "Planned maintenance"`, `Then the icon list item "Read the guide" should link to "/sample-page/"` |
+| Visitors | `Then the page should be made with the page builder`, `When I open the "Features" tab of the page`, `Then the open tab should show "..."`, `When I open the "Returns" accordion item`, `Then the counter "Projects finished" should reach "250+"`, `Then the progress bar "Design" should be at 75%`, `When I dismiss the "Planned maintenance" alert box`, `Then the icon list item "Read the guide" should link to "/sample-page/"` |
 
 A whole scenario, from a new page in the builder to the page a visitor sees:
 
@@ -97,7 +97,7 @@ Feature: The test content
     Given I am an anonymous user
     And I go to "/widgets/"
     Then the "Overview" tab should be open
-    When I open the "Pricing" tab
+    When I open the "Pricing" tab of the page
     Then the open tab should show "Free for every site."
     When I open the "Support" accordion item
     Then the "Support" accordion item should be open with "Write to us any day of the week."

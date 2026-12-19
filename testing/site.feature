@@ -9,7 +9,7 @@ Feature: A site made with the page builder
     And I go to "/widgets/"
     Then the page should be made with the page builder
     And the "Heading" widget should show "Widgets"
-    When I open the "Features" tab
+    When I open the "Features" tab of the page
     Then the open tab should show "Drag, drop and publish."
     And the progress bar "Design" should be at 75%
 

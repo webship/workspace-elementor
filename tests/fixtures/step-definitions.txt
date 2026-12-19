@@ -22,12 +22,12 @@
 ^(?:I |we )*(undo|redo) the last change in the (?:page )?builder$
 ^(?:I |we )*add the "([^"]*)" widget(?: from the "([^"]*)" group)? to the page$
 ^(?:I |we )*close the template library$
-^(?:I |we )*dismiss the alert "([^"]*)"$
+^(?:I |we )*dismiss the "([^"]*)" alert box$
 ^(?:I |we )*insert the template "([^"]*)"$
 ^(?:I |we )*open the "([^"]*)" section of the panel$
+^(?:I |we )*open the "([^"]*)" tab of the page$
 ^(?:I |we )*open the "([^"]*)" tab of the panel$
 ^(?:I |we )*open the "([^"]*)" tab of the template library$
-^(?:I |we )*open the "([^"]*)" tab(?: on the page)?$
 ^(?:I |we )*open the (?:"([^"]*)" )?site settings in the (?:page )?builder$
 ^(?:I |we )*open the (page|post) "([^"]*)" in the (?:page )?builder$
 ^(?:I |we )*open the page settings in the (?:page )?builder$
@@ -39,8 +39,8 @@
 ^(?:I |we )*select the "([^"]*)" widget(?: with "([^"]*)")?$
 ^(?:I |we )*set the "([^"]*)" control to "([^"]*)"$
 ^(?:I |we )*should see the (?:page )?builder message "([^"]*)"$
+^(?:I |we )*should( not)* see the "([^"]*)" alert box$
 ^(?:I |we )*should( not)* see the (?:page )?builder(?: editing "([^"]*)")?$
-^(?:I |we )*should( not)* see the alert "([^"]*)"$
 ^(?:I |we )*switch the (?:page )?builder to the "([^"]*)" view$
 ^(?:I |we )*view the (?:page|post) from the (?:page )?builder$
 ^(?:I |we )?send a ([A-Z]+) request to "([^"]+)" with body:$

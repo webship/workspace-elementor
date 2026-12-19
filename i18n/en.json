@@ -1,0 +1,10 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):",
+  "--run \"elementor flush-css\"`.",
+  ".ddev.site, or with `--runtime docker` or `--runtime kubernetes`",
+  "` sets up webship-js with the Elementor step pack and the WordPress pack it extends; `--run` runs the suite.",
+  "`bash cmd-elementor-project.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project: on DDEV by default, at https://",
+  "The site's CLI is WP-CLI with the builder's own commands, through the WordPress plugin's tool: `bash cmd-tools-wordpress-cli.sh"
+]
